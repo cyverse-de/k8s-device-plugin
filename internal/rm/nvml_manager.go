@@ -130,7 +130,7 @@ func (r *nvmlResourceManager) alignedAlloc(available, required []string, size in
 		return nil, fmt.Errorf("unable to retrieve list of required devices: %v", err)
 	}
 
-	allocatedDevices := gpuallocator.NewBestEffortPolicy().Allocate(availableDevices, requiredDevices, size)
+	allocatedDevices := alignedAllocationPolicy(len(availableDevices), size).Allocate(availableDevices, requiredDevices, size)
 	for _, device := range allocatedDevices {
 		devices = append(devices, device.UUID)
 	}
